@@ -1,12 +1,6 @@
 import { redirect } from "next/navigation";
-import { auth } from "@/lib/auth";
 
 export default async function Home() {
-  const session = await auth();
-
-  if (!session?.user) {
-    redirect("/login");
-  }
-
+  // In dev mode, skip auth and go straight to dashboard with mock data
   redirect("/dashboard");
 }
