@@ -1,9 +1,7 @@
 /* =============================================================================
    FONT IMPORTS — Must come before @import "tailwindcss"
    ============================================================================= */
-@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 @import "tailwindcss";
@@ -60,11 +58,10 @@
   --theme-highlight-text: #92400e;
   --theme-ink: #2c2a26;
 
-  /* Typography */
-  --font-heading: "Lora", "Georgia", "Times New Roman", serif;
-  --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  /* Typography — Clean, modern, Apple/Google-inspired */
+  --font-heading: "Inter", "SF Pro Display", system-ui, sans-serif;
+  --font-body: "Inter", "SF Pro Text", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "SF Mono", monospace;
-  --font-handwritten: "Caveat", cursive;
 
   /* Sizing */
   --radius-sm: 6px;
@@ -100,7 +97,6 @@
   --color-background: var(--theme-bg-primary);
   --color-foreground: var(--theme-text-primary);
   --font-sans: var(--font-body);
-  --font-serif: var(--font-heading);
   --font-mono: var(--font-mono);
 }
 
@@ -122,12 +118,21 @@ html {
   font-feature-settings: "kern" 1, "liga" 1;
 }
 
+/* Theme transition — smooth color changes when switching themes */
+html.theme-transitioning,
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition: background-color 200ms ease,
+              border-color 200ms ease,
+              color 200ms ease,
+              box-shadow 200ms ease !important;
+}
+
 body {
   margin: 0;
   padding: 0;
   background-color: var(--theme-bg-secondary);
-  background-image: var(--paper-texture);
-  background-repeat: repeat;
   color: var(--theme-text-primary);
   min-height: 100vh;
 }
@@ -139,21 +144,15 @@ body {
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.2;
   color: var(--theme-text-primary);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.025em;
 }
 
-h1 { font-size: 2rem; }
+h1 { font-size: 2rem; font-weight: 700; }
 h2 { font-size: 1.5rem; }
 h3 { font-size: 1.25rem; }
 h4 { font-size: 1.125rem; }
-
-/* Handwritten style for special accents */
-.handwritten {
-  font-family: var(--font-handwritten);
-  font-weight: 500;
-}
 
 /* Tabular numbers for data */
 .tabular-nums {
@@ -162,48 +161,58 @@ h4 { font-size: 1.125rem; }
 }
 
 /* =============================================================================
-   PAPER CARD STYLE
-   The signature look — like index cards or journal pages
+   CARD STYLES — Clean, elevated, modern
    ============================================================================= */
 
-.card-paper {
+.card-paper,
+.card-default {
   background: var(--theme-bg-card);
-  background-image: var(--paper-texture);
   border: 1px solid var(--theme-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
   transition: all var(--transition-normal);
-
-  /* Subtle inner shadow for depth */
-  box-shadow:
-    var(--shadow-sm),
-    inset 0 1px 0 rgba(255, 255, 255, 0.6);
 }
 
-.card-paper:hover {
+.card-paper:hover,
+.card-default:hover {
   box-shadow: var(--shadow-md);
   transform: translateY(-1px);
 }
 
-/* Elevated variant */
+/* Elevated variant — more prominent */
 .card-elevated {
   background: var(--theme-bg-card);
   border: 1px solid var(--theme-border-subtle);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
+  transition: all var(--transition-normal);
+}
+
+.card-elevated:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+/* Glass variant — frosted glass effect */
+.card-glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
 }
 
 /* =============================================================================
-   INK ACCENTS
-   Hand-drawn feel for dividers, underlines, circles
+   ACCENT UNDERLINES — Clean, modern
    ============================================================================= */
 
-.ink-underline {
+.accent-underline {
   position: relative;
   display: inline-block;
 }
 
-.ink-underline::after {
+.accent-underline::after {
   content: '';
   position: absolute;
   bottom: -2px;
@@ -211,29 +220,41 @@ h4 { font-size: 1.125rem; }
   width: 100%;
   height: 2px;
   background: var(--theme-accent);
-  border-radius: 2px;
-  opacity: 0.7;
-  /* Slight wave to look hand-drawn */
-  transform: rotate(-0.5deg) scaleX(1.02);
+  border-radius: 1px;
 }
 
-.ink-circle {
+.accent-ring {
   position: relative;
 }
 
-.ink-circle::before {
+.accent-ring::before {
   content: '';
   position: absolute;
   inset: -4px;
   border: 2px solid var(--theme-accent);
   border-radius: 50%;
   opacity: 0.5;
-  /* Imperfect circle */
-  transform: rotate(-2deg) scale(1.02, 0.98);
 }
 
 /* =============================================================================
-   ANIMATIONS — Subtle, like a gentle page turn
+   GLASS MORPHISM
+   ============================================================================= */
+
+.glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Dark theme glass */
+[data-theme="midnight-focus"] .glass {
+  background: rgba(15, 15, 17, 0.8);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* =============================================================================
+   ANIMATIONS — Smooth, modern
    ============================================================================= */
 
 @keyframes fadeIn {
@@ -293,6 +314,28 @@ h4 { font-size: 1.125rem; }
   }
 }
 
+@keyframes pulseSubtle {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.02);
+    opacity: 0.95;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
 /* Animation classes */
 .animate-fade-in {
   animation: fadeIn 400ms ease forwards;
@@ -324,6 +367,14 @@ h4 { font-size: 1.125rem; }
 
 .animate-glow {
   animation: glowPulse 2s ease-in-out infinite;
+}
+
+.animate-pulse-subtle {
+  animation: pulseSubtle 2s ease-in-out infinite;
+}
+
+.animate-scale-in {
+  animation: scaleIn 500ms ease-out forwards;
 }
 
 /* Stagger delays */
@@ -615,9 +666,9 @@ h4 { font-size: 1.125rem; }
 .greeting {
   font-family: var(--font-heading);
   font-size: 1.75rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--theme-text-primary);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
 }
 
 .greeting-date {
@@ -626,6 +677,14 @@ h4 { font-size: 1.125rem; }
   color: var(--theme-text-tertiary);
   font-weight: 400;
   margin-top: 0.25rem;
+}
+
+.greeting-sub {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--theme-text-secondary);
+  font-weight: 400;
+  margin-top: 0.125rem;
 }
 
 .greeting-emoji {
@@ -691,4 +750,35 @@ h4 { font-size: 1.125rem; }
 .font-heading { font-family: var(--font-heading); }
 .font-body { font-family: var(--font-body); }
 .font-mono { font-family: var(--font-mono); }
-.font-handwritten { font-family: var(--font-handwritten); }
+
+/* =============================================================================
+   GRADIENT & BRAND EFFECTS
+   ============================================================================= */
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--theme-accent) 0%, var(--theme-accent-hover) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-brand {
+  background: linear-gradient(135deg, var(--theme-accent) 0%, var(--theme-accent-hover) 100%);
+}
+
+.icon-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-md);
+  background: var(--theme-accent-subtle);
+  color: var(--theme-accent);
+  transition: all var(--transition-fast);
+}
+
+.icon-badge:hover {
+  background: var(--theme-accent);
+  color: white;
+}

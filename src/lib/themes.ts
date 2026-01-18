@@ -61,7 +61,6 @@ export interface Theme {
     fontHeading: string;
     fontBody: string;
     fontMono: string;
-    fontHandwritten?: string; // Optional handwritten font
   };
 
   // Visual texture
@@ -87,12 +86,12 @@ export interface Theme {
 
 // =============================================================================
 // ANALOG JOURNAL THEME
-// The default. Like opening a well-loved Moleskine on a Sunday morning.
+// The default. Warm and personal, but with modern clarity.
 // =============================================================================
 export const analogJournal: Theme = {
   id: "analog-journal",
-  name: "Analog Journal",
-  description: "Warm, tactile, and handcrafted. Like your favorite notebook.",
+  name: "Analog Warm",
+  description: "Warm and inviting. Personal but polished.",
 
   colors: {
     // Warm cream backgrounds — not sterile white
@@ -135,31 +134,20 @@ export const analogJournal: Theme = {
   },
 
   typography: {
-    // Elegant serif for headings — like a book title
-    fontHeading: '"Lora", "Georgia", "Times New Roman", serif',
-    // Clean sans for body — readable but warm
-    fontBody: '"Source Sans 3", "Segoe UI", system-ui, sans-serif',
+    fontHeading: '"Inter", "SF Pro Display", system-ui, sans-serif',
+    fontBody: '"Inter", "SF Pro Text", system-ui, sans-serif',
     fontMono: '"JetBrains Mono", "SF Mono", monospace',
-    // For handwritten accents
-    fontHandwritten: '"Caveat", cursive',
   },
 
   texture: {
-    // Subtle paper texture
-    paperTexture: `
-      background-image:
-        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-      background-blend-mode: soft-light;
-      background-size: 200px;
-    `,
-    cardStyle: "paper",
-    borderRadius: "soft",
+    cardStyle: "elevated",
+    borderRadius: "rounded",
     shadowStyle: "subtle",
   },
 
   icons: {
-    style: "organic",
-    strokeWidth: 1.75,
+    style: "geometric",
+    strokeWidth: 1.5,
   },
 
   animation: {
@@ -344,25 +332,25 @@ export const forestRetreat: Theme = {
   },
 
   typography: {
-    fontHeading: '"Lora", Georgia, serif',
-    fontBody: '"Source Sans 3", system-ui, sans-serif',
+    fontHeading: '"Inter", "SF Pro Display", system-ui, sans-serif',
+    fontBody: '"Inter", "SF Pro Text", system-ui, sans-serif',
     fontMono: '"JetBrains Mono", monospace',
   },
 
   texture: {
-    cardStyle: "paper",
-    borderRadius: "soft",
+    cardStyle: "elevated",
+    borderRadius: "rounded",
     shadowStyle: "subtle",
   },
 
   icons: {
-    style: "organic",
-    strokeWidth: 1.75,
+    style: "geometric",
+    strokeWidth: 1.5,
   },
 
   animation: {
     style: "subtle",
-    speed: "slow",
+    speed: "normal",
   },
 };
 

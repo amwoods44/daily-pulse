@@ -54,9 +54,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     root.style.setProperty("--font-heading", theme.typography.fontHeading);
     root.style.setProperty("--font-body", theme.typography.fontBody);
     root.style.setProperty("--font-mono", theme.typography.fontMono);
-    if (theme.typography.fontHandwritten) {
-      root.style.setProperty("--font-handwritten", theme.typography.fontHandwritten);
-    }
 
     // Apply texture settings
     root.setAttribute("data-theme", themeId);
@@ -74,7 +71,16 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, [themeId]);
 
   const setTheme = (id: ThemeId) => {
+    // Add transition class for smooth theme switch
+    const root = document.documentElement;
+    root.classList.add("theme-transitioning");
+
     setThemeId(id);
+
+    // Remove transition class after animation completes
+    setTimeout(() => {
+      root.classList.remove("theme-transitioning");
+    }, 200);
   };
 
   const theme = getTheme(themeId);

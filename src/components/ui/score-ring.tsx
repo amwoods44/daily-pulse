@@ -4,7 +4,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 // =============================================================================
-// SCORE RING — Like a hand-drawn circle with warm colors
+// SCORE RING — Clean, modern circular progress indicator
 // =============================================================================
 
 interface ScoreRingProps {
@@ -76,6 +76,7 @@ export function ScoreRing({
     <div
       className={cn(
         "score-ring relative inline-flex items-center justify-center",
+        animated && "animate-scale-in",
         glowPulse && "animate-pulse-subtle",
         className
       )}

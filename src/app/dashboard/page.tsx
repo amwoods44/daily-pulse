@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { formatDate, getGreeting } from "@/lib/utils";
+import { formatDate } from "@/lib/utils";
 import {
   PulseScoreSection,
   AISummarySection,
@@ -18,10 +18,18 @@ import {
   WeatherSection,
 } from "@/components/sections";
 import { mockBriefing } from "@/lib/mock-data";
+import {
+  useContextualFlair,
+  PersonalizedGreeting,
+  HeaderAccentDisplay,
+  AmbientIconsDisplay,
+  OccasionBanner,
+} from "@/components/contextual-flair-display";
 
 export default function DashboardPage() {
   const briefing = mockBriefing;
   const [habitsToday, setHabitsToday] = useState(briefing.habitsToday);
+  const flair = useContextualFlair(briefing);
 
   // Event handlers
   const handleToggleTask = (taskId: string, completed: boolean) => {
@@ -60,16 +68,30 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6 pb-20 animate-fade-in">
+      {/* Ambient floating icons */}
+      {flair.ambientIcons && <AmbientIconsDisplay icons={flair.ambientIcons} />}
+
       {/* Header Section */}
       <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
         {/* Greeting & Date */}
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-bold">
-            {getGreeting()}, {briefing.user.name.split(" ")[0]}
-          </h1>
-          <p className="text-[var(--color-text-secondary)] mt-1">
-            {formatDate(new Date())}
-          </p>
+        <div className="flex items-start gap-4">
+          <div>
+            <PersonalizedGreeting
+              name={briefing.user.name.split(" ")[0]}
+              flair={flair}
+            />
+            <p className="text-[var(--theme-text-secondary)] mt-1 text-sm">
+              {formatDate(new Date())}
+            </p>
+            {flair.occasion && (
+              <div className="mt-3">
+                <OccasionBanner occasion={flair.occasion} />
+              </div>
+            )}
+          </div>
+          {flair.headerAccent && (
+            <HeaderAccentDisplay accent={flair.headerAccent} />
+          )}
         </div>
 
         {/* Weather & Sports Bar */}

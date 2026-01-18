@@ -17,7 +17,7 @@ interface HeaderProps {
 
 export function Header({ user }: HeaderProps) {
   return (
-    <header className="sticky top-0 z-50 glass border-b border-[var(--glass-border)]">
+    <header className="sticky top-0 z-50 glass">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
         {/* Logo / Brand */}
         <Link href="/dashboard" className="flex items-center gap-3 group">
