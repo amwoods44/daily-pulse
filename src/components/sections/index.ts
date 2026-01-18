@@ -1,0 +1,13 @@
+export { PulseScoreSection } from "./pulse-score-section";
+export { AISummarySection } from "./ai-summary-section";
+export { CalendarSection } from "./calendar-section";
+export { PeopleWaitingSection } from "./people-waiting-section";
+export { TasksSection } from "./tasks-section";
+export { EmailsSection } from "./emails-section";
+export { HealthSection } from "./health-section";
+export { FinanceSection } from "./finance-section";
+export { VehiclesSection } from "./vehicles-section";
+export { HabitsSection } from "./habits-section";
+export { RelationshipsSection } from "./relationships-section";
+export { LifeAdminSection } from "./life-admin-section";
+export { WeatherSection } from "./weather-section";
