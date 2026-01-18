@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Progress } from "@/components/ui/progress";
+import { Sparkles, Check, Flame } from "lucide-react";
 import type { Habit } from "@/types";
 
 interface HabitsSectionProps {
@@ -21,45 +23,55 @@ export function HabitsSection({
   const allComplete = completedCount === totalCount;
 
   return (
-    <Card>
+    <Card className="animate-fade-in">
       <CardHeader className="pb-3">
-        <div className="flex items-center justify-between">
-          <CardTitle className="flex items-center gap-2">
-            <span className="text-xl">✨</span>
-            Today's Habits
-          </CardTitle>
-          <div className="text-sm text-[var(--color-text-secondary)]">
-            {completedCount}/{totalCount}
-          </div>
-        </div>
+        <CardTitle
+          icon={<Sparkles className="h-4 w-4" />}
+          iconVariant="gradient"
+          action={
+            <span className="text-sm font-medium text-[var(--theme-text-secondary)] tabular-nums">
+              {completedCount}/{totalCount}
+            </span>
+          }
+        >
+          Today&apos;s Habits
+        </CardTitle>
 
         {/* Progress bar */}
-        <div className="h-2 bg-[var(--color-bg-tertiary)] rounded-full overflow-hidden mt-2">
-          <div
-            className={`h-full rounded-full transition-all duration-500 ${
-              allComplete ? "bg-[var(--color-success)]" : "bg-[var(--color-accent)]"
-            }`}
-            style={{ width: `${(completedCount / totalCount) * 100}%` }}
+        <div className="mt-3">
+          <Progress
+            value={completedCount}
+            max={totalCount}
+            variant={allComplete ? "success" : "gradient"}
+            size="md"
           />
         </div>
       </CardHeader>
       <CardContent>
         <div className="space-y-2">
-          {habitsToday.map(({ habit, completed, streak }) => (
+          {habitsToday.map(({ habit, completed, streak }, index) => (
             <HabitItem
               key={habit.id}
               habit={habit}
               completed={completed}
               streak={streak}
+              index={index}
               onToggle={onToggleHabit}
             />
           ))}
         </div>
 
         {allComplete && (
-          <div className="mt-4 p-3 bg-[var(--color-success-subtle)] rounded-lg text-center">
-            <span className="text-lg">🎉</span>
-            <span className="ml-2 text-sm font-medium text-[var(--color-success)]">
+          <div
+            className="mt-4 p-4 rounded-[var(--radius-md)] text-center opacity-0 animate-scale-in"
+            style={{
+              background: "linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(52, 211, 153, 0.05) 100%)",
+              animationDelay: "200ms",
+              animationFillMode: "forwards",
+            }}
+          >
+            <span className="text-2xl">🎉</span>
+            <span className="ml-2 text-sm font-semibold text-[var(--theme-success)]">
               All habits complete!
             </span>
           </div>
@@ -73,11 +85,13 @@ function HabitItem({
   habit,
   completed,
   streak,
+  index,
   onToggle,
 }: {
   habit: Habit;
   completed: boolean;
   streak: number;
+  index: number;
   onToggle?: (habitId: string, completed: boolean) => void;
 }) {
   const [isAnimating, setIsAnimating] = useState(false);
@@ -92,53 +106,42 @@ function HabitItem({
 
   return (
     <div
-      className={`flex items-center justify-between p-3 rounded-lg transition-all cursor-pointer ${
+      className={`flex items-center justify-between p-3.5 rounded-[var(--radius-md)] transition-all duration-200 cursor-pointer opacity-0 animate-fade-in ${
         completed
-          ? "bg-[var(--color-success-subtle)]"
-          : "bg-[var(--color-bg-secondary)] hover:bg-[var(--color-bg-tertiary)]"
+          ? "bg-[var(--theme-success-subtle)] shadow-[0_0_0_1px_rgba(16,185,129,0.15)]"
+          : "bg-[var(--theme-bg-secondary)]/50 hover:bg-[var(--theme-bg-secondary)] hover:shadow-[var(--shadow-sm)]"
       }`}
+      style={{ animationDelay: `${index * 60}ms`, animationFillMode: "forwards" }}
       onClick={handleToggle}
     >
       <div className="flex items-center gap-3">
         {/* Checkbox */}
         <div
-          className={`w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all ${
+          className={`w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all duration-200 ${
             completed
-              ? "bg-[var(--color-success)] border-[var(--color-success)]"
-              : "border-[var(--color-border)]"
-          } ${isAnimating ? "scale-110" : ""}`}
+              ? "bg-[var(--theme-success)] border-[var(--theme-success)] shadow-[0_0_8px_rgba(16,185,129,0.4)]"
+              : "border-[var(--theme-border)] hover:border-[var(--theme-accent)]"
+          } ${isAnimating ? "scale-125" : ""}`}
         >
           {completed && (
-            <svg
-              className="w-4 h-4 text-white"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth={3}
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M5 13l4 4L19 7"
-              />
-            </svg>
+            <Check className="w-3.5 h-3.5 text-white" strokeWidth={3} />
           )}
         </div>
 
         {/* Habit info */}
         <div>
           <div className="flex items-center gap-2">
-            {habit.emoji && <span>{habit.emoji}</span>}
+            {habit.emoji && <span className="text-base">{habit.emoji}</span>}
             <span
-              className={`font-medium ${
-                completed ? "text-[var(--color-success)]" : ""
+              className={`font-medium text-[15px] transition-colors ${
+                completed ? "text-[var(--theme-success)]" : ""
               }`}
             >
               {habit.name}
             </span>
           </div>
           {habit.description && (
-            <div className="text-xs text-[var(--color-text-tertiary)]">
+            <div className="text-xs text-[var(--theme-text-tertiary)] mt-0.5">
               {habit.description}
             </div>
           )}
@@ -147,15 +150,14 @@ function HabitItem({
 
       {/* Streak badge */}
       {streak > 0 && (
-        <div
-          className={`flex items-center gap-1 text-xs font-medium px-2 py-1 rounded-full ${
-            streak >= 7
-              ? "bg-[var(--color-warning-subtle)] text-[var(--color-warning)]"
-              : "bg-[var(--color-bg-tertiary)] text-[var(--color-text-secondary)]"
-          }`}
+        <Badge
+          variant={streak >= 7 ? "warning" : "secondary"}
+          size="sm"
+          className="gap-1"
         >
-          🔥 {streak}
-        </div>
+          <Flame className="h-3 w-3" />
+          {streak}
+        </Badge>
       )}
     </div>
   );

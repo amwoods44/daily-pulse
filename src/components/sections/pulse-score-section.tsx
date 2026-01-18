@@ -4,7 +4,7 @@ import { Card } from "@/components/ui/card";
 import { ScoreRing } from "@/components/ui/score-ring";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
-import { Flame, TrendingUp, TrendingDown } from "lucide-react";
+import { Flame, TrendingUp, TrendingDown, Zap } from "lucide-react";
 import type { PulseScore, StreakInfo } from "@/types";
 
 interface PulseScoreSectionProps {
@@ -20,7 +20,6 @@ export function PulseScoreSection({
 }: PulseScoreSectionProps) {
   const scoreDiff = previousScore ? score.total - previousScore : 0;
   const isUp = scoreDiff > 0;
-  const isDown = scoreDiff < 0;
 
   const categories = [
     {
@@ -28,52 +27,55 @@ export function PulseScoreSection({
       key: "responsiveness",
       score: score.breakdown.responsiveness.score,
       max: score.breakdown.responsiveness.maxScore,
-      color: "var(--color-accent)",
+      emoji: "💬",
     },
     {
       name: "Commitments",
       key: "commitments",
       score: score.breakdown.commitments.score,
       max: score.breakdown.commitments.maxScore,
-      color: "var(--color-success)",
+      emoji: "✓",
     },
     {
       name: "Relationships",
       key: "relationships",
       score: score.breakdown.relationships.score,
       max: score.breakdown.relationships.maxScore,
-      color: "var(--color-info)",
+      emoji: "💙",
     },
     {
       name: "Health",
       key: "health",
       score: score.breakdown.health.score,
       max: score.breakdown.health.maxScore,
-      color: "var(--color-warning)",
+      emoji: "💪",
     },
     {
       name: "Life Admin",
       key: "lifeAdmin",
       score: score.breakdown.lifeAdmin.score,
       max: score.breakdown.lifeAdmin.maxScore,
-      color: "var(--color-text-secondary)",
+      emoji: "📋",
     },
   ];
 
   return (
-    <Card className="overflow-hidden">
-      <div className="flex items-center gap-6 p-4">
-        {/* Score Ring */}
+    <Card variant="elevated" className="overflow-hidden animate-fade-in p-0">
+      <div className="flex items-center gap-6 p-6">
+        {/* Score Ring with glow */}
         <div className="flex-shrink-0">
-          <ScoreRing score={score.total} size="lg" />
+          <ScoreRing score={score.total} size="lg" glowPulse animated />
         </div>
 
         {/* Score Details */}
         <div className="flex-grow min-w-0">
-          <div className="flex items-center gap-2 mb-3">
+          <div className="flex items-center gap-2 mb-4">
+            <div className="icon-badge-sm icon-badge">
+              <Zap className="h-3.5 w-3.5" />
+            </div>
             <h2 className="font-semibold">Today&apos;s Pulse</h2>
             {scoreDiff !== 0 && (
-              <Badge variant={isUp ? "success" : "danger"}>
+              <Badge variant={isUp ? "success" : "danger"} size="sm">
                 {isUp ? (
                   <TrendingUp className="h-3 w-3 mr-1" />
                 ) : (
@@ -86,10 +88,15 @@ export function PulseScoreSection({
           </div>
 
           {/* Category Breakdown */}
-          <div className="space-y-2">
-            {categories.map((cat) => (
-              <div key={cat.key} className="flex items-center gap-2">
-                <span className="text-xs text-[var(--color-text-secondary)] w-24 truncate">
+          <div className="space-y-3">
+            {categories.map((cat, index) => (
+              <div
+                key={cat.key}
+                className="flex items-center gap-3 opacity-0 animate-fade-in"
+                style={{ animationDelay: `${(index + 1) * 100}ms`, animationFillMode: "forwards" }}
+              >
+                <span className="text-sm w-5 text-center">{cat.emoji}</span>
+                <span className="text-xs text-[var(--theme-text-secondary)] w-24 truncate font-medium">
                   {cat.name}
                 </span>
                 <div className="flex-grow">
@@ -106,7 +113,7 @@ export function PulseScoreSection({
                     }
                   />
                 </div>
-                <span className="text-xs font-medium w-10 text-right">
+                <span className="text-xs font-semibold w-10 text-right tabular-nums">
                   {cat.score}/{cat.max}
                 </span>
               </div>
@@ -117,14 +124,21 @@ export function PulseScoreSection({
 
       {/* Streak Banner */}
       {streak.currentStreak > 0 && (
-        <div className="bg-[var(--color-warning-subtle)] px-4 py-2 flex items-center justify-between border-t border-[var(--color-border)]">
+        <div
+          className="px-6 py-3 flex items-center justify-between border-t border-[var(--theme-border-subtle)]"
+          style={{
+            background: "linear-gradient(90deg, rgba(245, 158, 11, 0.08) 0%, rgba(251, 191, 36, 0.04) 100%)",
+          }}
+        >
           <div className="flex items-center gap-2">
-            <Flame className="h-4 w-4 text-[var(--color-warning)]" />
-            <span className="text-sm font-medium">
+            <div className="flex items-center justify-center w-6 h-6 rounded-full bg-[var(--theme-warning)]/20">
+              <Flame className="h-3.5 w-3.5 text-[var(--theme-warning)]" />
+            </div>
+            <span className="text-sm font-semibold">
               {streak.currentStreak} day streak
             </span>
           </div>
-          <span className="text-xs text-[var(--color-text-secondary)]">
+          <span className="text-xs text-[var(--theme-text-tertiary)] font-medium">
             Best: {streak.longestStreak} days
           </span>
         </div>

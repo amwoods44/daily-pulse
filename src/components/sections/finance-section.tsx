@@ -3,8 +3,9 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
+import { Wallet, TrendingUp, TrendingDown, CreditCard, ChevronDown } from "lucide-react";
 import type { FinancialSnapshot, Bill } from "@/types";
-import { formatDate } from "@/lib/utils";
 
 interface FinanceSectionProps {
   finance?: FinancialSnapshot;
@@ -21,43 +22,66 @@ export function FinanceSection({ finance }: FinanceSectionProps) {
     finance.investmentChange && finance.investmentChange > 0;
 
   return (
-    <Card>
+    <Card className="animate-fade-in">
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2">
-          <span className="text-xl">💰</span>
+        <CardTitle
+          icon={<Wallet className="h-4 w-4" />}
+          iconVariant="gradient"
+        >
           Financial Overview
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         {/* Account Balances */}
         <div className="grid grid-cols-2 gap-3">
-          <div className="bg-[var(--color-bg-secondary)] rounded-lg p-3">
-            <div className="text-xs text-[var(--color-text-tertiary)] mb-1">
+          <div
+            className="rounded-[var(--radius-md)] p-3.5 opacity-0 animate-fade-in"
+            style={{
+              background: "linear-gradient(135deg, var(--theme-bg-secondary) 0%, rgba(92, 124, 250, 0.04) 100%)",
+              animationDelay: "100ms",
+              animationFillMode: "forwards",
+            }}
+          >
+            <div className="text-xs text-[var(--theme-text-tertiary)] font-medium mb-1.5">
               Total Balance
             </div>
-            <div className="text-xl font-semibold">
+            <div className="text-xl font-bold tabular-nums">
               ${finance.totalBalance.toLocaleString()}
             </div>
           </div>
 
           {finance.investmentValue && (
-            <div className="bg-[var(--color-bg-secondary)] rounded-lg p-3">
-              <div className="text-xs text-[var(--color-text-tertiary)] mb-1">
+            <div
+              className="rounded-[var(--radius-md)] p-3.5 opacity-0 animate-fade-in"
+              style={{
+                background: investmentChangePositive
+                  ? "linear-gradient(135deg, var(--theme-bg-secondary) 0%, rgba(16, 185, 129, 0.08) 100%)"
+                  : "linear-gradient(135deg, var(--theme-bg-secondary) 0%, rgba(239, 68, 68, 0.08) 100%)",
+                animationDelay: "150ms",
+                animationFillMode: "forwards",
+              }}
+            >
+              <div className="text-xs text-[var(--theme-text-tertiary)] font-medium mb-1.5">
                 Investments
               </div>
-              <div className="text-xl font-semibold">
+              <div className="text-xl font-bold tabular-nums">
                 ${finance.investmentValue.toLocaleString()}
               </div>
               {finance.investmentChangePercent !== undefined && (
                 <div
-                  className={`text-xs font-medium ${
+                  className={`text-xs font-semibold flex items-center gap-1 mt-1 ${
                     investmentChangePositive
-                      ? "text-[var(--color-success)]"
-                      : "text-[var(--color-danger)]"
+                      ? "text-[var(--theme-success)]"
+                      : "text-[var(--theme-danger)]"
                   }`}
                 >
+                  {investmentChangePositive ? (
+                    <TrendingUp className="h-3 w-3" />
+                  ) : (
+                    <TrendingDown className="h-3 w-3" />
+                  )}
                   {investmentChangePositive ? "+" : ""}
-                  {finance.investmentChangePercent.toFixed(2)}% today
+                  {finance.investmentChangePercent.toFixed(2)}%
                 </div>
               )}
             </div>
@@ -66,27 +90,29 @@ export function FinanceSection({ finance }: FinanceSectionProps) {
 
         {/* Spending */}
         {budgetUsedPercent !== null && (
-          <div className="bg-[var(--color-bg-secondary)] rounded-lg p-3">
+          <div
+            className="rounded-[var(--radius-md)] p-3.5 bg-[var(--theme-bg-secondary)]/50 opacity-0 animate-fade-in"
+            style={{ animationDelay: "200ms", animationFillMode: "forwards" }}
+          >
             <div className="flex items-center justify-between mb-2">
-              <span className="text-sm font-medium">Monthly Spending</span>
-              <span className="text-sm text-[var(--color-text-secondary)]">
-                ${finance.spendingThisMonth.toLocaleString()} /{" "}
-                ${finance.budgetThisMonth?.toLocaleString()}
+              <span className="text-sm font-semibold">Monthly Spending</span>
+              <span className="text-xs text-[var(--theme-text-secondary)] font-medium tabular-nums">
+                ${finance.spendingThisMonth.toLocaleString()} / ${finance.budgetThisMonth?.toLocaleString()}
               </span>
             </div>
-            <div className="h-2 bg-[var(--color-bg-tertiary)] rounded-full overflow-hidden">
-              <div
-                className={`h-full rounded-full transition-all ${
-                  budgetUsedPercent > 90
-                    ? "bg-[var(--color-danger)]"
-                    : budgetUsedPercent > 75
-                    ? "bg-[var(--color-warning)]"
-                    : "bg-[var(--color-success)]"
-                }`}
-                style={{ width: `${Math.min(budgetUsedPercent, 100)}%` }}
-              />
-            </div>
-            <div className="text-xs text-[var(--color-text-tertiary)] mt-1">
+            <Progress
+              value={finance.spendingThisMonth}
+              max={finance.budgetThisMonth || 100}
+              variant={
+                budgetUsedPercent > 90
+                  ? "danger"
+                  : budgetUsedPercent > 75
+                  ? "warning"
+                  : "success"
+              }
+              size="md"
+            />
+            <div className="text-xs text-[var(--theme-text-tertiary)] mt-2 font-medium">
               {budgetUsedPercent}% of budget used
             </div>
           </div>
@@ -94,11 +120,17 @@ export function FinanceSection({ finance }: FinanceSectionProps) {
 
         {/* Upcoming Bills */}
         {finance.upcomingBills.length > 0 && (
-          <div>
-            <div className="text-sm font-medium mb-2">Upcoming Bills</div>
+          <div
+            className="opacity-0 animate-fade-in"
+            style={{ animationDelay: "250ms", animationFillMode: "forwards" }}
+          >
+            <div className="text-sm font-semibold mb-2.5 flex items-center gap-2">
+              <CreditCard className="h-4 w-4 text-[var(--theme-text-tertiary)]" />
+              Upcoming Bills
+            </div>
             <div className="space-y-2">
-              {finance.upcomingBills.slice(0, 5).map((bill) => (
-                <BillItem key={bill.id} bill={bill} />
+              {finance.upcomingBills.slice(0, 5).map((bill, index) => (
+                <BillItem key={bill.id} bill={bill} index={index} />
               ))}
             </div>
           </div>
@@ -107,25 +139,26 @@ export function FinanceSection({ finance }: FinanceSectionProps) {
         {/* Account Breakdown */}
         {finance.accounts.length > 0 && (
           <details className="group">
-            <summary className="text-sm font-medium cursor-pointer text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]">
+            <summary className="text-sm font-medium cursor-pointer text-[var(--theme-text-secondary)] hover:text-[var(--theme-text-primary)] flex items-center gap-1">
+              <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
               View {finance.accounts.length} accounts
             </summary>
-            <div className="mt-2 space-y-2">
+            <div className="mt-3 space-y-2">
               {finance.accounts.map((account) => (
                 <div
                   key={account.id}
-                  className="flex items-center justify-between text-sm py-2 border-b border-[var(--color-border-subtle)] last:border-0"
+                  className="flex items-center justify-between text-sm py-2.5 px-3 rounded-[var(--radius-sm)] bg-[var(--theme-bg-secondary)]/30"
                 >
                   <div>
                     <div className="font-medium">{account.name}</div>
-                    <div className="text-xs text-[var(--color-text-tertiary)]">
+                    <div className="text-xs text-[var(--theme-text-tertiary)]">
                       {account.institution} • {account.type}
                     </div>
                   </div>
                   <div
-                    className={`font-medium ${
+                    className={`font-semibold tabular-nums ${
                       account.type === "credit" && account.balance > 0
-                        ? "text-[var(--color-danger)]"
+                        ? "text-[var(--theme-danger)]"
                         : ""
                     }`}
                   >
@@ -142,24 +175,33 @@ export function FinanceSection({ finance }: FinanceSectionProps) {
   );
 }
 
-function BillItem({ bill }: { bill: Bill }) {
+function BillItem({ bill, index }: { bill: Bill; index: number }) {
   const isOverdue = bill.daysUntilDue < 0;
   const isDueSoon = bill.daysUntilDue <= 3 && bill.daysUntilDue >= 0;
 
   return (
-    <div className="flex items-center justify-between bg-[var(--color-bg-secondary)] rounded-lg p-3">
+    <div
+      className={`flex items-center justify-between rounded-[var(--radius-md)] p-3.5 transition-all opacity-0 animate-fade-in ${
+        isOverdue
+          ? "bg-[var(--theme-danger-subtle)]/50 border border-[var(--theme-danger)]/20"
+          : isDueSoon
+          ? "bg-[var(--theme-warning-subtle)]/50 border border-[var(--theme-warning)]/20"
+          : "bg-[var(--theme-bg-secondary)]/50"
+      }`}
+      style={{ animationDelay: `${(index + 1) * 50}ms`, animationFillMode: "forwards" }}
+    >
       <div className="flex items-center gap-3">
         <div>
           <div className="font-medium text-sm">{bill.name}</div>
-          <div className="text-xs text-[var(--color-text-tertiary)]">
+          <div className="text-xs text-[var(--theme-text-tertiary)] mt-0.5">
             {isOverdue ? (
-              <span className="text-[var(--color-danger)]">
+              <span className="text-[var(--theme-danger)] font-medium">
                 {Math.abs(bill.daysUntilDue)} days overdue
               </span>
             ) : bill.daysUntilDue === 0 ? (
-              <span className="text-[var(--color-warning)]">Due today</span>
+              <span className="text-[var(--theme-warning)] font-medium">Due today</span>
             ) : bill.daysUntilDue === 1 ? (
-              <span className={isDueSoon ? "text-[var(--color-warning)]" : ""}>
+              <span className={isDueSoon ? "text-[var(--theme-warning)] font-medium" : ""}>
                 Due tomorrow
               </span>
             ) : (
@@ -171,9 +213,9 @@ function BillItem({ bill }: { bill: Bill }) {
 
       <div className="flex items-center gap-2">
         <div className="text-right">
-          <div className="font-semibold">${bill.amount.toLocaleString()}</div>
+          <div className="font-bold tabular-nums">${bill.amount.toLocaleString()}</div>
           {bill.isAutoPay && (
-            <Badge variant="secondary" className="text-[10px]">
+            <Badge variant="secondary" size="sm" className="mt-1">
               Auto-pay
             </Badge>
           )}
@@ -190,7 +232,7 @@ function BillItem({ bill }: { bill: Bill }) {
         )}
 
         {bill.isPaid && (
-          <Badge variant="success" className="text-[10px]">
+          <Badge variant="success" size="sm">
             Paid
           </Badge>
         )}

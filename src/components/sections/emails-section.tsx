@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Avatar } from "@/components/ui/avatar";
+import { Mail, Sparkles, Clock, AlertCircle } from "lucide-react";
 import type { TrackedItem } from "@/types";
 import { formatRelativeTime } from "@/lib/utils";
 
@@ -48,24 +49,25 @@ export function EmailsSection({
     emails.needsReply.some((n) => n.id === email.id);
 
   return (
-    <Card>
+    <Card className="animate-fade-in">
       <CardHeader className="pb-3">
-        <div className="flex items-center justify-between">
-          <CardTitle className="flex items-center gap-2">
-            <span className="text-xl">📧</span>
-            Email Triage
-          </CardTitle>
-          <Badge variant="secondary">{uniqueEmails.length}</Badge>
-        </div>
+        <CardTitle
+          icon={<Mail className="h-4 w-4" />}
+          iconVariant="gradient"
+          action={<Badge variant="accent">{uniqueEmails.length}</Badge>}
+        >
+          Email Triage
+        </CardTitle>
       </CardHeader>
       <CardContent>
         <div className="space-y-2">
-          {uniqueEmails.slice(0, 8).map((email) => (
+          {uniqueEmails.slice(0, 8).map((email, index) => (
             <EmailItem
               key={email.id}
               email={email}
               isVip={isVip(email)}
               needsReply={needsReply(email)}
+              index={index}
               onOpen={() => onOpenEmail?.(email.id)}
               onDraftReply={() => onDraftReply?.(email.id)}
               onSnooze={() => onSnooze?.(email.id)}
@@ -74,7 +76,7 @@ export function EmailsSection({
         </div>
 
         {uniqueEmails.length > 8 && (
-          <Button variant="ghost" className="w-full mt-3">
+          <Button variant="ghost" className="w-full mt-4 text-[var(--theme-text-secondary)]">
             View {uniqueEmails.length - 8} more emails
           </Button>
         )}
@@ -87,6 +89,7 @@ function EmailItem({
   email,
   isVip,
   needsReply,
+  index,
   onOpen,
   onDraftReply,
   onSnooze,
@@ -94,80 +97,89 @@ function EmailItem({
   email: TrackedItem;
   isVip: boolean;
   needsReply: boolean;
+  index: number;
   onOpen?: () => void;
   onDraftReply?: () => void;
   onSnooze?: () => void;
 }) {
-  const getUrgencyColor = (level: TrackedItem["urgencyLevel"]) => {
+  const getUrgencyStyles = (level: TrackedItem["urgencyLevel"]) => {
     switch (level) {
       case "critical":
-        return "border-l-[var(--color-danger)]";
+        return "border-l-[var(--theme-danger)] bg-[var(--theme-danger-subtle)]/30";
       case "urgent":
-        return "border-l-[var(--color-warning)]";
+        return "border-l-[var(--theme-warning)] bg-[var(--theme-warning-subtle)]/30";
       case "attention":
-        return "border-l-[var(--color-info)]";
+        return "border-l-[var(--theme-info)] bg-[var(--theme-info-subtle)]/30";
       default:
-        return "border-l-transparent";
+        return "border-l-transparent bg-[var(--theme-bg-secondary)]/50";
     }
   };
 
   return (
     <div
-      className={`bg-[var(--color-bg-secondary)] rounded-lg p-3 border-l-4 ${getUrgencyColor(
+      className={`rounded-[var(--radius-md)] p-4 border-l-4 hover:shadow-[var(--shadow-sm)] transition-all duration-200 cursor-pointer opacity-0 animate-fade-in ${getUrgencyStyles(
         email.urgencyLevel
-      )} hover:bg-[var(--color-bg-tertiary)] transition-colors cursor-pointer`}
+      )}`}
+      style={{ animationDelay: `${index * 60}ms`, animationFillMode: "forwards" }}
       onClick={onOpen}
     >
       <div className="flex items-start gap-3">
-        <Avatar name={email.fromName || email.fromEmail || "?"} size="sm" />
+        <div className="relative">
+          <Avatar name={email.fromName || email.fromEmail || "?"} size="sm" />
+          {isVip && (
+            <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[var(--theme-warning)] flex items-center justify-center shadow-[0_0_8px_var(--theme-warning)]">
+              <span className="text-[8px]">⭐</span>
+            </span>
+          )}
+        </div>
 
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-1">
             <span className="font-medium text-sm truncate">
               {email.fromName || email.fromEmail}
             </span>
-            {isVip && (
-              <Badge variant="warning" className="text-[10px] shrink-0">
-                VIP
-              </Badge>
-            )}
             {needsReply && (
-              <Badge variant="danger" className="text-[10px] shrink-0">
-                Needs Reply
+              <Badge variant="danger" size="sm">
+                <AlertCircle className="h-2.5 w-2.5 mr-1" />
+                Reply
               </Badge>
             )}
           </div>
 
-          <div className="text-sm font-medium truncate mb-1">{email.title}</div>
+          <div className="text-sm font-semibold truncate mb-1.5">{email.title}</div>
 
           {email.aiSummary && (
-            <div className="text-xs text-[var(--color-text-secondary)] line-clamp-2">
+            <div className="text-xs text-[var(--theme-text-secondary)] line-clamp-2 leading-relaxed">
               {email.aiSummary}
             </div>
           )}
 
-          <div className="flex items-center gap-2 mt-2 text-xs text-[var(--color-text-tertiary)]">
-            <span>{formatRelativeTime(email.createdAt)}</span>
+          <div className="flex items-center gap-3 mt-2.5 text-xs text-[var(--theme-text-tertiary)]">
+            <span className="flex items-center gap-1">
+              <Clock className="h-3 w-3" />
+              {formatRelativeTime(email.createdAt)}
+            </span>
             {email.daysWaiting !== undefined && email.daysWaiting > 0 && (
-              <span className="text-[var(--color-warning)]">
-                • {email.daysWaiting}d waiting
+              <span className="text-[var(--theme-warning)] font-medium">
+                {email.daysWaiting}d waiting
               </span>
             )}
             {email.pointsAtStake > 0 && (
-              <span className="text-[var(--color-danger)]">
-                • -{email.pointsAtStake} pts at risk
+              <span className="text-[var(--theme-danger)] font-medium">
+                -{email.pointsAtStake} pts
               </span>
             )}
           </div>
         </div>
 
         <div
-          className="flex flex-col gap-1 shrink-0"
+          className="flex flex-col gap-1.5 shrink-0"
           onClick={(e) => e.stopPropagation()}
         >
           {email.aiDraftReply && (
-            <Button size="sm" onClick={onDraftReply}>
-              Draft Ready
+            <Button size="sm" variant="premium" onClick={onDraftReply}>
+              <Sparkles className="h-3 w-3" />
+              Draft
             </Button>
           )}
           {!email.aiDraftReply && needsReply && (

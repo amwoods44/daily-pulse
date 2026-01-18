@@ -1,40 +1,56 @@
 import * as React from "react";
-import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
-const badgeVariants = cva(
-  "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium transition-colors",
-  {
-    variants: {
-      variant: {
-        default:
-          "bg-[var(--color-bg-tertiary)] text-[var(--color-text-secondary)]",
-        secondary:
-          "bg-[var(--color-bg-secondary)] text-[var(--color-text-tertiary)]",
-        success:
-          "bg-[var(--color-success-subtle)] text-[var(--color-success)]",
-        warning:
-          "bg-[var(--color-warning-subtle)] text-[var(--color-warning)]",
-        danger: "bg-[var(--color-danger-subtle)] text-[var(--color-danger)]",
-        info: "bg-[var(--color-info-subtle)] text-[var(--color-info)]",
-        outline:
-          "border border-[var(--color-border)] text-[var(--color-text-secondary)]",
-      },
-    },
-    defaultVariants: {
-      variant: "default",
-    },
-  }
-);
+// =============================================================================
+// BADGE — Soft, label-like
+// =============================================================================
 
-export interface BadgeProps
-  extends React.HTMLAttributes<HTMLDivElement>,
-    VariantProps<typeof badgeVariants> {}
+export interface BadgeProps extends React.HTMLAttributes<HTMLDivElement> {
+  variant?: "default" | "secondary" | "accent" | "success" | "warning" | "danger" | "info";
+  size?: "default" | "sm" | "lg";
+  dot?: boolean;
+  dotColor?: string;
+}
 
-function Badge({ className, variant, ...props }: BadgeProps) {
+function Badge({
+  className,
+  variant = "default",
+  size = "default",
+  dot,
+  dotColor,
+  children,
+  ...props
+}: BadgeProps) {
   return (
-    <div className={cn(badgeVariants({ variant }), className)} {...props} />
+    <div
+      className={cn(
+        "badge",
+        variant === "default" && "badge-default",
+        variant === "secondary" && "bg-[var(--theme-bg-tertiary)] text-[var(--theme-text-secondary)] border border-[var(--theme-border-subtle)]",
+        variant === "accent" && "badge-accent",
+        variant === "success" && "badge-success",
+        variant === "warning" && "badge-warning",
+        variant === "danger" && "badge-danger",
+        variant === "info" && "bg-[var(--theme-info-subtle)] text-[var(--theme-info)]",
+
+        // Sizes
+        size === "default" && "px-2.5 py-0.5 text-xs",
+        size === "sm" && "px-2 py-0.5 text-[10px]",
+        size === "lg" && "px-3 py-1 text-sm",
+
+        className
+      )}
+      {...props}
+    >
+      {dot && (
+        <span
+          className="w-1.5 h-1.5 rounded-full mr-1.5"
+          style={{ backgroundColor: dotColor || "currentColor" }}
+        />
+      )}
+      {children}
+    </div>
   );
 }
 
-export { Badge, badgeVariants };
+export { Badge };

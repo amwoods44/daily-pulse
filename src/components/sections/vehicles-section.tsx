@@ -60,30 +60,30 @@ function VehicleCard({
   const getSeverityColor = (severity: VehicleAlert["severity"]) => {
     switch (severity) {
       case "overdue":
-        return "bg-[var(--color-danger)] text-white";
+        return "bg-[var(--theme-danger)] text-white";
       case "urgent":
-        return "bg-[var(--color-warning)] text-black";
+        return "bg-[var(--theme-warning)] text-black";
       case "warning":
-        return "bg-[var(--color-warning-subtle)] text-[var(--color-warning)]";
+        return "bg-[var(--theme-warning-subtle)] text-[var(--theme-warning)]";
       case "info":
       default:
-        return "bg-[var(--color-info-subtle)] text-[var(--color-info)]";
+        return "bg-[var(--theme-info-subtle)] text-[var(--theme-info)]";
     }
   };
 
   return (
-    <div className="bg-[var(--color-bg-secondary)] rounded-lg p-4">
+    <div className="bg-[var(--theme-bg-secondary)] rounded-lg p-4">
       <div className="flex items-center justify-between mb-3">
         <div>
           <div className="font-semibold">
             {vehicle.year} {vehicle.make} {vehicle.model}
           </div>
-          <div className="text-xs text-[var(--color-text-tertiary)]">
+          <div className="text-xs text-[var(--theme-text-tertiary)]">
             {vehicle.currentMileage.toLocaleString()} miles
           </div>
         </div>
         {vehicle.color && (
-          <div className="text-xs text-[var(--color-text-tertiary)]">
+          <div className="text-xs text-[var(--theme-text-tertiary)]">
             {vehicle.color}
           </div>
         )}

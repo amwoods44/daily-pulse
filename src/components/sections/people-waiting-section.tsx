@@ -52,8 +52,8 @@ export function PeopleWaitingSection({ items, onReply, onSnooze, onDismiss }: Pe
                 key={item.id}
                 className={`p-3 rounded-[10px] border transition-all ${
                   urgency?.urgent
-                    ? "border-[var(--color-danger)] bg-[var(--color-danger-subtle)]"
-                    : "border-[var(--color-border)] hover:border-[var(--color-accent)]"
+                    ? "border-[var(--theme-danger)] bg-[var(--theme-danger-subtle)]"
+                    : "border-[var(--theme-border)] hover:border-[var(--theme-accent)]"
                 }`}
               >
                 <div className="flex items-start gap-3">
@@ -73,11 +73,11 @@ export function PeopleWaitingSection({ items, onReply, onSnooze, onDismiss }: Pe
                         </Badge>
                       )}
                     </div>
-                    <p className="text-sm text-[var(--color-text-secondary)] truncate">
+                    <p className="text-sm text-[var(--theme-text-secondary)] truncate">
                       {item.title}
                     </p>
                     {item.aiSummary && (
-                      <p className="text-xs text-[var(--color-text-tertiary)] mt-1 line-clamp-2">
+                      <p className="text-xs text-[var(--theme-text-tertiary)] mt-1 line-clamp-2">
                         {item.aiSummary}
                       </p>
                     )}

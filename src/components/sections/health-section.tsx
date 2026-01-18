@@ -12,6 +12,7 @@ interface HealthSectionProps {
 
 export function HealthSection({ health }: HealthSectionProps) {
   if (!health) return null;
+
   const getScoreVariant = (score: number) => {
     if (score >= 85) return "success";
     if (score >= 70) return "warning";
@@ -25,34 +26,38 @@ export function HealthSection({ health }: HealthSectionProps) {
   };
 
   return (
-    <Card>
-      <CardHeader className="pb-2">
-        <CardTitle className="flex items-center gap-2 text-base">
-          <Heart className="h-4 w-4" />
+    <Card className="animate-fade-in">
+      <CardHeader className="pb-3">
+        <CardTitle
+          icon={<Heart className="h-4 w-4" />}
+          iconVariant="gradient"
+          action={
+            health.readinessScore && (
+              <Badge variant={getScoreVariant(health.readinessScore) as "success" | "warning" | "danger"}>
+                Ready: {health.readinessScore}
+              </Badge>
+            )
+          }
+        >
           Health
-          {health.readinessScore && (
-            <Badge
-              variant={getScoreVariant(health.readinessScore) as "success" | "warning" | "danger"}
-              className="ml-auto"
-            >
-              Ready: {health.readinessScore}
-            </Badge>
-          )}
         </CardTitle>
       </CardHeader>
       <CardContent>
         <div className="grid grid-cols-2 gap-4">
           {/* Sleep */}
           {health.sleepScore && (
-            <div className="space-y-1">
-              <div className="flex items-center gap-2 text-sm text-[var(--color-text-secondary)]">
-                <Moon className="h-4 w-4" />
+            <div
+              className="space-y-2 p-3 rounded-[var(--radius-md)] bg-[var(--theme-bg-secondary)]/50 opacity-0 animate-fade-in"
+              style={{ animationDelay: "100ms", animationFillMode: "forwards" }}
+            >
+              <div className="flex items-center gap-2 text-xs text-[var(--theme-text-tertiary)] font-medium">
+                <Moon className="h-3.5 w-3.5" />
                 Sleep
               </div>
               <div className="flex items-baseline gap-2">
-                <span className="text-2xl font-bold">{health.sleepScore}</span>
+                <span className="text-2xl font-bold tabular-nums">{health.sleepScore}</span>
                 {health.sleepDuration && (
-                  <span className="text-xs text-[var(--color-text-tertiary)]">
+                  <span className="text-xs text-[var(--theme-text-tertiary)]">
                     {formatDuration(health.sleepDuration)}
                   </span>
                 )}
@@ -67,13 +72,16 @@ export function HealthSection({ health }: HealthSectionProps) {
 
           {/* Readiness */}
           {health.readinessScore && (
-            <div className="space-y-1">
-              <div className="flex items-center gap-2 text-sm text-[var(--color-text-secondary)]">
-                <Battery className="h-4 w-4" />
+            <div
+              className="space-y-2 p-3 rounded-[var(--radius-md)] bg-[var(--theme-bg-secondary)]/50 opacity-0 animate-fade-in"
+              style={{ animationDelay: "150ms", animationFillMode: "forwards" }}
+            >
+              <div className="flex items-center gap-2 text-xs text-[var(--theme-text-tertiary)] font-medium">
+                <Battery className="h-3.5 w-3.5" />
                 Readiness
               </div>
               <div className="flex items-baseline gap-2">
-                <span className="text-2xl font-bold">{health.readinessScore}</span>
+                <span className="text-2xl font-bold tabular-nums">{health.readinessScore}</span>
               </div>
               <Progress
                 value={health.readinessScore}
@@ -85,13 +93,16 @@ export function HealthSection({ health }: HealthSectionProps) {
 
           {/* Steps */}
           {health.steps !== undefined && (
-            <div className="space-y-1">
-              <div className="flex items-center gap-2 text-sm text-[var(--color-text-secondary)]">
-                <Footprints className="h-4 w-4" />
+            <div
+              className="space-y-2 p-3 rounded-[var(--radius-md)] bg-[var(--theme-bg-secondary)]/50 opacity-0 animate-fade-in"
+              style={{ animationDelay: "200ms", animationFillMode: "forwards" }}
+            >
+              <div className="flex items-center gap-2 text-xs text-[var(--theme-text-tertiary)] font-medium">
+                <Footprints className="h-3.5 w-3.5" />
                 Steps
               </div>
               <div className="flex items-baseline gap-2">
-                <span className="text-2xl font-bold">
+                <span className="text-2xl font-bold tabular-nums">
                   {health.steps.toLocaleString()}
                 </span>
               </div>
@@ -106,14 +117,17 @@ export function HealthSection({ health }: HealthSectionProps) {
 
           {/* Activity */}
           {health.exerciseMinutes !== undefined && (
-            <div className="space-y-1">
-              <div className="flex items-center gap-2 text-sm text-[var(--color-text-secondary)]">
-                <Activity className="h-4 w-4" />
+            <div
+              className="space-y-2 p-3 rounded-[var(--radius-md)] bg-[var(--theme-bg-secondary)]/50 opacity-0 animate-fade-in"
+              style={{ animationDelay: "250ms", animationFillMode: "forwards" }}
+            >
+              <div className="flex items-center gap-2 text-xs text-[var(--theme-text-tertiary)] font-medium">
+                <Activity className="h-3.5 w-3.5" />
                 Exercise
               </div>
               <div className="flex items-baseline gap-2">
-                <span className="text-2xl font-bold">{health.exerciseMinutes}</span>
-                <span className="text-xs text-[var(--color-text-tertiary)]">min</span>
+                <span className="text-2xl font-bold tabular-nums">{health.exerciseMinutes}</span>
+                <span className="text-xs text-[var(--theme-text-tertiary)]">min</span>
               </div>
               <Progress
                 value={health.exerciseMinutes}
@@ -127,10 +141,13 @@ export function HealthSection({ health }: HealthSectionProps) {
 
         {/* HRV if available */}
         {health.hrv && (
-          <div className="mt-4 pt-3 border-t border-[var(--color-border)]">
+          <div
+            className="mt-4 pt-3 border-t border-[var(--theme-border-subtle)] opacity-0 animate-fade-in"
+            style={{ animationDelay: "300ms", animationFillMode: "forwards" }}
+          >
             <div className="flex items-center justify-between text-sm">
-              <span className="text-[var(--color-text-secondary)]">HRV</span>
-              <span className="font-medium">{health.hrv} ms</span>
+              <span className="text-[var(--theme-text-secondary)] font-medium">HRV</span>
+              <span className="font-semibold tabular-nums">{health.hrv} ms</span>
             </div>
           </div>
         )}

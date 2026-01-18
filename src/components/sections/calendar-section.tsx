@@ -29,26 +29,35 @@ export function CalendarSection({ events }: CalendarSectionProps) {
   };
 
   return (
-    <Card>
-      <CardHeader className="pb-2">
-        <CardTitle className="flex items-center gap-2 text-base">
-          <Calendar className="h-4 w-4" />
+    <Card variant="default" className="animate-fade-in">
+      <CardHeader className="pb-3">
+        <CardTitle
+          icon={<Calendar className="h-4 w-4" />}
+          iconVariant="gradient"
+          action={
+            events.length > 0 && (
+              <Badge variant="accent">
+                {events.length} {events.length === 1 ? "meeting" : "meetings"}
+              </Badge>
+            )
+          }
+        >
           Schedule
-          {events.length > 0 && (
-            <Badge variant="default" className="ml-auto">
-              {events.length} {events.length === 1 ? "meeting" : "meetings"}
-            </Badge>
-          )}
         </CardTitle>
       </CardHeader>
       <CardContent>
         {events.length === 0 ? (
-          <p className="text-sm text-[var(--color-text-secondary)] py-4 text-center">
-            No meetings today 🎉
-          </p>
+          <div className="text-center py-8">
+            <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[var(--theme-success-subtle)] mb-3">
+              <span className="text-2xl">🎉</span>
+            </div>
+            <p className="text-sm text-[var(--theme-text-secondary)]">
+              No meetings today
+            </p>
+          </div>
         ) : (
           <div className="space-y-3">
-            {events.map((event) => {
+            {events.map((event, index) => {
               const status = getEventStatus(event);
               const isNow = status === "now";
               const isSoon = status === "soon";
@@ -56,41 +65,42 @@ export function CalendarSection({ events }: CalendarSectionProps) {
               return (
                 <div
                   key={event.id}
-                  className={`p-3 rounded-[10px] border transition-all ${
+                  className={`p-4 rounded-[var(--radius-md)] border transition-all duration-200 opacity-0 animate-fade-in ${
                     isNow
-                      ? "border-[var(--color-success)] bg-[var(--color-success-subtle)]"
+                      ? "border-[var(--theme-success)]/30 bg-[var(--theme-success-subtle)] shadow-[0_0_0_1px_var(--theme-success-subtle),_var(--shadow-sm)]"
                       : isSoon
-                      ? "border-[var(--color-warning)] bg-[var(--color-warning-subtle)]"
-                      : "border-[var(--color-border)] hover:border-[var(--color-accent)]"
+                      ? "border-[var(--theme-warning)]/30 bg-[var(--theme-warning-subtle)] shadow-[0_0_0_1px_var(--theme-warning-subtle),_var(--shadow-sm)]"
+                      : "border-[var(--theme-border)] hover:border-[var(--theme-accent)]/30 hover:shadow-[var(--shadow-md)]"
                   }`}
+                  style={{ animationDelay: `${index * 80}ms`, animationFillMode: "forwards" }}
                 >
-                  <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-start justify-between gap-4">
                     <div className="flex-grow min-w-0">
-                      <div className="flex items-center gap-2 mb-1">
-                        <span className="text-xs text-[var(--color-text-secondary)] flex items-center gap-1">
+                      <div className="flex items-center gap-2 mb-2">
+                        <span className="text-xs text-[var(--theme-text-tertiary)] flex items-center gap-1.5 font-medium">
                           <Clock className="h-3 w-3" />
                           {formatTime(event.startTime)} - {formatTime(event.endTime)}
                         </span>
                         {isNow && (
-                          <Badge variant="success" className="text-[10px]">
+                          <Badge variant="success" size="sm" dot dotColor="var(--theme-success)">
                             NOW
                           </Badge>
                         )}
                         {isSoon && (
-                          <Badge variant="warning" className="text-[10px]">
+                          <Badge variant="warning" size="sm" dot dotColor="var(--theme-warning)">
                             SOON
                           </Badge>
                         )}
                       </div>
-                      <h3 className="font-medium truncate">{event.title}</h3>
+                      <h3 className="font-semibold truncate text-[15px]">{event.title}</h3>
                       {event.location && (
-                        <p className="text-xs text-[var(--color-text-secondary)] flex items-center gap-1 mt-1">
-                          <MapPin className="h-3 w-3" />
+                        <p className="text-xs text-[var(--theme-text-secondary)] flex items-center gap-1.5 mt-1.5">
+                          <MapPin className="h-3 w-3 text-[var(--theme-text-tertiary)]" />
                           {event.location}
                         </p>
                       )}
                       {event.attendees.length > 0 && (
-                        <div className="mt-2">
+                        <div className="mt-3">
                           <AvatarGroup max={4} size="xs">
                             {event.attendees.map((attendee, i) => (
                               <Avatar
@@ -106,7 +116,7 @@ export function CalendarSection({ events }: CalendarSectionProps) {
                     {event.meetingLink && (
                       <Button
                         size="sm"
-                        variant={isNow || isSoon ? "default" : "secondary"}
+                        variant={isNow || isSoon ? "premium" : "secondary"}
                         onClick={() => window.open(event.meetingLink!, "_blank")}
                         className="flex-shrink-0"
                       >

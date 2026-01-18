@@ -80,14 +80,14 @@ export function LifeAdminSection({
 function FlightCard({ flight }: { flight: Flight }) {
   const getStatusColor = (status: string) => {
     const s = status.toLowerCase();
-    if (s.includes("on time")) return "text-[var(--color-success)]";
-    if (s.includes("delay")) return "text-[var(--color-warning)]";
-    if (s.includes("cancel")) return "text-[var(--color-danger)]";
-    return "text-[var(--color-text-secondary)]";
+    if (s.includes("on time")) return "text-[var(--theme-success)]";
+    if (s.includes("delay")) return "text-[var(--theme-warning)]";
+    if (s.includes("cancel")) return "text-[var(--theme-danger)]";
+    return "text-[var(--theme-text-secondary)]";
   };
 
   return (
-    <div className="bg-[var(--color-bg-secondary)] rounded-lg p-3">
+    <div className="bg-[var(--theme-bg-secondary)] rounded-lg p-3">
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-2">
           <span className="font-semibold">
@@ -107,7 +107,7 @@ function FlightCard({ flight }: { flight: Flight }) {
       <div className="flex items-center gap-4 text-sm">
         <div className="flex-1">
           <div className="font-medium">{flight.departure.airport}</div>
-          <div className="text-xs text-[var(--color-text-tertiary)]">
+          <div className="text-xs text-[var(--theme-text-tertiary)]">
             {formatDate(flight.departure.time, {
               weekday: "short",
               hour: "numeric",
@@ -118,11 +118,11 @@ function FlightCard({ flight }: { flight: Flight }) {
           </div>
         </div>
 
-        <div className="text-[var(--color-text-tertiary)]">→</div>
+        <div className="text-[var(--theme-text-tertiary)]">→</div>
 
         <div className="flex-1 text-right">
           <div className="font-medium">{flight.arrival.airport}</div>
-          <div className="text-xs text-[var(--color-text-tertiary)]">
+          <div className="text-xs text-[var(--theme-text-tertiary)]">
             {formatDate(flight.arrival.time, {
               weekday: "short",
               hour: "numeric",
@@ -147,16 +147,16 @@ function PackageCard({ package: pkg }: { package: Package }) {
   };
 
   return (
-    <div className="flex items-center justify-between bg-[var(--color-bg-secondary)] rounded-lg p-3">
+    <div className="flex items-center justify-between bg-[var(--theme-bg-secondary)] rounded-lg p-3">
       <div className="flex items-center gap-3">
         <span className="text-lg">{getCarrierEmoji(pkg.carrier)}</span>
         <div>
           <div className="font-medium text-sm">{pkg.description}</div>
-          <div className="text-xs text-[var(--color-text-tertiary)]">
+          <div className="text-xs text-[var(--theme-text-tertiary)]">
             {pkg.carrier} • {pkg.status}
           </div>
           {pkg.expectedDelivery && (
-            <div className="text-xs text-[var(--color-text-secondary)]">
+            <div className="text-xs text-[var(--theme-text-secondary)]">
               Expected:{" "}
               {formatDate(pkg.expectedDelivery, {
                 weekday: "short",
@@ -210,10 +210,10 @@ function DocumentCard({ document: doc }: { document: TrackedDocument }) {
 
   const severity = getSeverity();
   const severityColors = {
-    danger: "bg-[var(--color-danger-subtle)] text-[var(--color-danger)]",
-    urgent: "bg-[var(--color-warning-subtle)] text-[var(--color-warning)]",
-    warning: "bg-[var(--color-warning-subtle)] text-[var(--color-text-primary)]",
-    info: "bg-[var(--color-bg-secondary)]",
+    danger: "bg-[var(--theme-danger-subtle)] text-[var(--theme-danger)]",
+    urgent: "bg-[var(--theme-warning-subtle)] text-[var(--theme-warning)]",
+    warning: "bg-[var(--theme-warning-subtle)] text-[var(--theme-text-primary)]",
+    info: "bg-[var(--theme-bg-secondary)]",
   };
 
   return (

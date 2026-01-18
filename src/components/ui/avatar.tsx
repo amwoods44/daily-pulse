@@ -22,7 +22,7 @@ export function Avatar({ src, name, size = "md", className, ...props }: AvatarPr
   return (
     <div
       className={cn(
-        "relative flex items-center justify-center overflow-hidden rounded-full bg-[var(--color-bg-tertiary)] font-medium text-[var(--color-text-secondary)]",
+        "relative flex items-center justify-center overflow-hidden rounded-full bg-[var(--theme-bg-tertiary)] font-medium text-[var(--theme-text-secondary)]",
         sizeClasses[size],
         className
       )}
@@ -58,7 +58,7 @@ export function AvatarGroup({ children, max = 4, size = "md" }: AvatarGroupProps
       {visibleAvatars.map((avatar, index) => (
         <div
           key={index}
-          className="relative ring-2 ring-[var(--color-bg-primary)] rounded-full"
+          className="relative ring-2 ring-[var(--theme-bg-primary)] rounded-full"
         >
           {React.isValidElement(avatar)
             ? React.cloneElement(avatar as React.ReactElement<AvatarProps>, { size })
@@ -68,7 +68,7 @@ export function AvatarGroup({ children, max = 4, size = "md" }: AvatarGroupProps
       {remainingCount > 0 && (
         <div
           className={cn(
-            "relative flex items-center justify-center rounded-full bg-[var(--color-bg-tertiary)] font-medium text-[var(--color-text-secondary)] ring-2 ring-[var(--color-bg-primary)]",
+            "relative flex items-center justify-center rounded-full bg-[var(--theme-bg-tertiary)] font-medium text-[var(--theme-text-secondary)] ring-2 ring-[var(--theme-bg-primary)]",
             sizeClasses[size]
           )}
         >

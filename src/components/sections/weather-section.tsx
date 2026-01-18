@@ -18,7 +18,7 @@ export function WeatherSection({ weather, sports }: WeatherSectionProps) {
           <span className="text-2xl">{weather.emoji}</span>
           <div className="text-sm">
             <span className="font-medium">{weather.temperature}°</span>
-            <span className="text-[var(--color-text-tertiary)] ml-1">
+            <span className="text-[var(--theme-text-tertiary)] ml-1">
               H:{weather.temperatureHigh}° L:{weather.temperatureLow}°
             </span>
           </div>
@@ -31,19 +31,19 @@ export function WeatherSection({ weather, sports }: WeatherSectionProps) {
           {sports.slice(0, 3).map((game, index) => (
             <div
               key={index}
-              className="flex items-center gap-1 text-xs bg-[var(--color-bg-secondary)] px-2 py-1 rounded-full"
+              className="flex items-center gap-1 text-xs bg-[var(--theme-bg-secondary)] px-2 py-1 rounded-full"
             >
               <span className="font-medium">{game.awayTeam}</span>
-              <span className="text-[var(--color-text-tertiary)]">
+              <span className="text-[var(--theme-text-tertiary)]">
                 {game.awayScore}-{game.homeScore}
               </span>
               <span className="font-medium">{game.homeTeam}</span>
               {game.isLive ? (
-                <span className="text-[var(--color-success)] font-medium">
+                <span className="text-[var(--theme-success)] font-medium">
                   LIVE
                 </span>
               ) : (
-                <span className="text-[var(--color-text-tertiary)]">
+                <span className="text-[var(--theme-text-tertiary)]">
                   {game.status}
                 </span>
               )}

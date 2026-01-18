@@ -81,15 +81,15 @@ function BirthdayItem({ person }: { person: Relationship }) {
     <div
       className={`flex items-center justify-between p-3 rounded-lg ${
         isToday
-          ? "bg-[var(--color-warning-subtle)]"
-          : "bg-[var(--color-bg-secondary)]"
+          ? "bg-[var(--theme-warning-subtle)]"
+          : "bg-[var(--theme-bg-secondary)]"
       }`}
     >
       <div className="flex items-center gap-3">
         <Avatar name={person.name} size="md" />
         <div>
           <div className="font-medium">{person.name}</div>
-          <div className="text-xs text-[var(--color-text-tertiary)]">
+          <div className="text-xs text-[var(--theme-text-tertiary)]">
             {isToday ? "🎉 Today!" : "Coming up"}
           </div>
         </div>
@@ -125,9 +125,9 @@ function RelationshipItem({
   };
 
   const getHealthColor = (score: number) => {
-    if (score >= 4) return "text-[var(--color-success)]";
-    if (score >= 3) return "text-[var(--color-warning)]";
-    return "text-[var(--color-danger)]";
+    if (score >= 4) return "text-[var(--theme-success)]";
+    if (score >= 3) return "text-[var(--theme-warning)]";
+    return "text-[var(--theme-danger)]";
   };
 
   const getHealthText = (score: number) => {
@@ -137,7 +137,7 @@ function RelationshipItem({
   };
 
   return (
-    <div className="flex items-center justify-between p-3 rounded-lg bg-[var(--color-bg-secondary)]">
+    <div className="flex items-center justify-between p-3 rounded-lg bg-[var(--theme-bg-secondary)]">
       <div className="flex items-center gap-3">
         <Avatar name={person.name} size="md" />
         <div>
@@ -150,13 +150,13 @@ function RelationshipItem({
               {getHealthText(person.healthScore)}
             </span>
             {person.daysSinceContact !== undefined && (
-              <span className="text-[var(--color-text-tertiary)]">
+              <span className="text-[var(--theme-text-tertiary)]">
                 • {person.daysSinceContact} days since contact
               </span>
             )}
           </div>
           {person.lastContactType && (
-            <div className="text-xs text-[var(--color-text-tertiary)]">
+            <div className="text-xs text-[var(--theme-text-tertiary)]">
               Last: {person.lastContactType}
             </div>
           )}

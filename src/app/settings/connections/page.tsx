@@ -80,7 +80,7 @@ export default function ConnectionsPage() {
               <p className="text-sm text-[var(--color-text-secondary)] mt-1">
                 Daily Pulse never shares your data with third parties. All
                 connections use secure OAuth and data is encrypted at rest. You
-                can disconnect any service at any time and we'll delete all
+                can disconnect any service at any time and we&apos;ll delete all
                 associated data.
               </p>
             </div>

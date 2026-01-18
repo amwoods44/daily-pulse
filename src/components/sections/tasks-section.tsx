@@ -42,7 +42,7 @@ export function TasksSection({ tasks, onToggle, onSnooze }: TasksSectionProps) {
       </CardHeader>
       <CardContent>
         {pendingTasks.length === 0 ? (
-          <p className="text-sm text-[var(--color-text-secondary)] py-4 text-center">
+          <p className="text-sm text-[var(--theme-text-secondary)] py-4 text-center">
             All tasks complete! 🎉
           </p>
         ) : (
@@ -57,20 +57,20 @@ export function TasksSection({ tasks, onToggle, onSnooze }: TasksSectionProps) {
               return (
                 <div
                   key={task.id}
-                  className={`flex items-start gap-3 p-2 rounded-[8px] transition-all hover:bg-[var(--color-bg-secondary)] ${
-                    isOverdue ? "bg-[var(--color-danger-subtle)]" : ""
+                  className={`flex items-start gap-3 p-2 rounded-[8px] transition-all hover:bg-[var(--theme-bg-secondary)] ${
+                    isOverdue ? "bg-[var(--theme-danger-subtle)]" : ""
                   }`}
                 >
                   <button
                     onClick={() => onToggle?.(task.id, true)}
-                    className="flex-shrink-0 mt-0.5 text-[var(--color-text-tertiary)] hover:text-[var(--color-success)] transition-colors"
+                    className="flex-shrink-0 mt-0.5 text-[var(--theme-text-tertiary)] hover:text-[var(--theme-success)] transition-colors"
                   >
                     <Square className="h-5 w-5" />
                   </button>
                   <div className="flex-grow min-w-0">
                     <p
                       className={`text-sm ${
-                        isOverdue ? "text-[var(--color-danger)]" : ""
+                        isOverdue ? "text-[var(--theme-danger)]" : ""
                       }`}
                     >
                       {task.title}
@@ -78,19 +78,19 @@ export function TasksSection({ tasks, onToggle, onSnooze }: TasksSectionProps) {
                     {task.dueDate && (
                       <div className="flex items-center gap-1 mt-1">
                         {isOverdue ? (
-                          <AlertCircle className="h-3 w-3 text-[var(--color-danger)]" />
+                          <AlertCircle className="h-3 w-3 text-[var(--theme-danger)]" />
                         ) : (
-                          <Clock className="h-3 w-3 text-[var(--color-text-tertiary)]" />
+                          <Clock className="h-3 w-3 text-[var(--theme-text-tertiary)]" />
                         )}
                         <span
                           className={`text-xs ${
                             isOverdue
-                              ? "text-[var(--color-danger)] font-medium"
+                              ? "text-[var(--theme-danger)] font-medium"
                               : isDueToday
-                              ? "text-[var(--color-warning)] font-medium"
+                              ? "text-[var(--theme-warning)] font-medium"
                               : isDueSoon
-                              ? "text-[var(--color-text-secondary)]"
-                              : "text-[var(--color-text-tertiary)]"
+                              ? "text-[var(--theme-text-secondary)]"
+                              : "text-[var(--theme-text-tertiary)]"
                           }`}
                         >
                           {isOverdue
